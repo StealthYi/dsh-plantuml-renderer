@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-plantuml-renderer
+      name: '@stealthyi/dsh-plantuml-renderer'
+      config: {}

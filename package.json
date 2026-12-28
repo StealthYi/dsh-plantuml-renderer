@@ -1,0 +1,66 @@
+{
+  "name": "@stealthyi/dsh-plantuml-renderer",
+  "version": "1.0.0-beta.1",
+  "private": true,
+  "description": "在 DSH 对话与 Markdown 文档中本地渲染 PlantUML 图表，提供源码编辑、缩放、全屏和 SVG/PNG 导出。",
+  "type": "module",
+  "engines": {
+    "dsh": "^0.4.0-alpha.2",
+    "node": ">=20"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "scripts",
+    "test",
+    "examples",
+    "docs",
+    "licenses",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "ACCEPTANCE.md",
+    "RELEASE_NOTES_1.0.0-beta.1.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.js",
+    "check": "npm run build && node --check index.js && node --check client.js && npm test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "external": ["@deepseek-ai/dsh-client-ui-primitives/client"],
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "dependencies": {
+    "@plantuml/core": "1.2026.10",
+    "css-tree": "^3.2.1",
+    "dompurify": "^3.5.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
